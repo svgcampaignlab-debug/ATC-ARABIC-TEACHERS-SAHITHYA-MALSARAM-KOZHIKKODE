@@ -992,7 +992,7 @@ P.dash=function(v){
 };
 P.regs=function(v){
   v.innerHTML='<div class="card"><div class="gr"><label class="f">Item<select id="fI">'+iopts(1)+'</select></label><label class="f">Sub District<select id="fS">'+sdopts()+'</select></label><label class="f">Search<input id="fQ" placeholder="Name, Reg No, School, Phone"></label><label class="f">Photo<select id="fP"><option value="">All</option><option value="no">📷 ഫോട്ടോ ഇല്ലാത്തവർ (Pending)</option><option value="yes">ഫോട്ടോ ഉള്ളവർ</option></select></label></div><div class="br2"><button class="btn" id="add">+ Add Registration</button><button class="btn" id="imp">⬆ Upload Excel / PDF</button><button class="btn gold" id="pr">🖨 Print / PDF</button><button class="btn gold" id="pdl">⬇ PDF Download</button><button class="btn sec2" id="xl">📊 Excel</button></div></div><div class="card tw" id="h"></div>';
-  var rows;function names(r){return r.items.map(function(c){return c+' '+iname(c);});}
+  var rows;/* ഐറ്റം തിരഞ്ഞെടുത്താൽ ആ ഐറ്റം മാത്രം; അല്ലെങ്കിൽ (ഉപജില്ല / എല്ലാം) എല്ലാ ഐറ്റങ്ങളും */function names(r){var f=$('fI').value;return (f&&r.items.indexOf(f)>=0?[f]:r.items).map(function(c){return c+' '+iname(c);});}
   function draw(){
     var c=$('fI').value,s=$('fS').value,q=$('fQ').value.trim().toLowerCase();
     var fp=$('fP').value;rows=D.regs.filter(function(r){var hp=D.photos.indexOf(r.regNo)>=0;return (!fp||(fp==='yes')===hp)&&(!c||r.items.indexOf(c)>=0)&&(!s||r.sd===s)&&(!q||[r.name,r.regNo,r.school,r.phone].join(' ').toLowerCase().indexOf(q)>=0);}).sort(function(a,b){return a.regNo-b.regNo;});
